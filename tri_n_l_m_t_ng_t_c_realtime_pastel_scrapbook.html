@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Hoạt động trải nghiệm hướng nghiệp lớp 11A5 ✨ Du Lịch Xanh</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts hỗ trợ tiếng Việt mượt mà: Baloo 2, Patrick Hand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- QRCode.js để tạo mã QR cho 4 khu -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', 'cursive', 'sans-serif'],
+            hand: ['"Patrick Hand"', 'cursive', 'sans-serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFFDF9',
+            paper: '#FFF9F0',
+            pastelPink: { light: '#FFE5EC', DEFAULT: '#FF8FAB', dark: '#FB6F92' },
+            pastelMint: { light: '#D8F8E1', DEFAULT: '#57CC99', dark: '#38A3A5' },
+            pastelBlue: { light: '#D8EEFE', DEFAULT: '#4EA8DE', dark: '#3A86FF' },
+            pastelYellow: { light: '#FFF3B0', DEFAULT: '#F4A261', dark: '#E76F51' },
+            ink: '#4A404F',
+            inkLight: '#7A6E82',
+          },
+          boxShadow: {
+            'sticker': '0 6px 0px rgba(74, 64, 79, 0.08), 0 10px 20px rgba(74, 64, 79, 0.08)',
+            'sticker-sm': '0 3px 0px rgba(74, 64, 79, 0.08), 0 4px 10px rgba(74, 64, 79, 0.06)',
+            'heart-btn': '0 10px 0px #E05780, 0 18px 30px rgba(255, 117, 143, 0.45)',
+            'heart-btn-active': '0 3px 0px #E05780, 0 6px 12px rgba(255, 117, 143, 0.4)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Nền giấy scrapbook có hạt texture nhẹ nhàng */
+    body {
+      background-color: #FFFDF9;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(255, 214, 224, 0.45) 0%, transparent 35%),
+        radial-gradient(circle at 85% 15%, rgba(189, 224, 254, 0.45) 0%, transparent 35%),
+        radial-gradient(circle at 80% 85%, rgba(199, 249, 204, 0.4) 0%, transparent 35%),
+        radial-gradient(circle at 20% 80%, rgba(255, 243, 176, 0.45) 0%, transparent 35%),
+        radial-gradient(#E6DCD3 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      color: #4A404F;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Hiệu ứng viền Sticker trắng + bóng đổ */
+    .sticker-card {
+      background: #FFFFFF;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 0px rgba(74, 64, 79, 0.07), 0 12px 24px rgba(74, 64, 79, 0.08);
+      border-radius: 24px;
+    }
+
+    /* Băng dính Washi Tape trang trí góc thẻ */
+    .washi-tape {
+      position: absolute;
+      height: 22px;
+      width: 78px;
+      opacity: 0.85;
+      z-index: 10;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      backdrop-filter: blur(2px);
+      clip-path: polygon(4% 0%, 96% 2%, 100% 50%, 95% 98%, 3% 96%, 0% 48%);
+    }
+
+    /* Khung cuộn phim 35mm */
+    .filmstrip-container {
+      background: #3B3340;
+      border-radius: 28px;
+      padding: 14px 16px;
+      box-shadow: 0 14px 32px rgba(59, 51, 64, 0.18), inset 0 2px 4px rgba(255,255,255,0.12);
+      position: relative;
+    }
+
+    /* Hàng lỗ đục phim 35mm trên & dưới */
+    .film-sprockets {
+      height: 16px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0px,
+        transparent 12px,
+        #FFFDF9 12px,
+        #FFFDF9 26px,
+        transparent 26px,
+        transparent 38px
+      );
+      opacity: 0.92;
+      border-radius: 2px;
+    }
+
+    /* Nút bấm trái tim đàn hồi */
+    .heart-spring-btn {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+    }
+    .heart-spring-btn:active, .heart-spring-btn.bouncing {
+      transform: scale(0.9) translateY(5px);
+    }
+
+    /* Animation hạt tim & sao bay lên */
+    @keyframes floatUpFade {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+      }
+      40% {
+        opacity: 1;
+        transform: translate(var(--tx-mid), -70px) scale(1.15) rotate(var(--rot));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx-end), -190px) scale(0.85) rotate(calc(var(--rot) * 1.8));
+      }
+    }
+
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatUpFade 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      user-select: none;
+    }
+
+    /* Vòng sóng lan tỏa (Ripple) quanh nút thả tim */
+    @keyframes heartRipple {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.65);
+        opacity: 0;
+      }
+    }
+    .heart-ripple-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      animation: heartRipple 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Hiệu ứng máy bay giấy / sticker bay vút lên khi gửi bình luận */
+    @keyframes flySendToast {
+      0% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+      40% { transform: translate(12px, -18px) scale(1.15) rotate(-8deg); opacity: 1; }
+      100% { transform: translate(90px, -95px) scale(0.5) rotate(15deg); opacity: 0; }
+    }
+    .fly-send-burst {
+      animation: flySendToast 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Răng cưa vé Polaroid / Film Ticket */
+    .ticket-perforation {
+      background-image: radial-gradient(circle at 10px 0, transparent 6px, #FFFFFF 6.5px);
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+    }
+
+    /* Animation lấp lánh cho ngôi sao nền */
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.75; }
+      50% { transform: scale(1.25) rotate(15deg); opacity: 1; }
+    }
+    .star-twinkle {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    /* Animation thẻ bình luận mới xuất hiện */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .comment-pop {
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* Animation Comment Sticker bay lướt qua màn hình Máy Chủ (Danmaku) */
+    @keyframes danmakuFly {
+      0% {
+        transform: translateX(100vw) translateY(0px) rotate(var(--start-rot, -1deg));
+        opacity: 0;
+      }
+      6% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateX(40vw) translateY(-8px) rotate(var(--mid-rot, 1.5deg));
+      }
+      94% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(-115%) translateY(0px) rotate(var(--end-rot, -1deg));
+        opacity: 0;
+      }
+    }
+
+    .danmaku-sticker {
+      position: fixed;
+      left: 0;
+      z-index: 60;
+      pointer-events: none;
+      white-space: nowrap;
+      animation: danmakuFly var(--fly-duration, 11s) linear forwards;
+      will-change: transform;
+    }
+
+    /* Thanh cuộn tinh tế */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(122, 110, 130, 0.25); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(122, 110, 130, 0.45); }
+  </style>
+</head>
+<body class="min-h-screen font-sans selection:bg-pastelPink-light selection:text-ink">
+
+  <!-- Họa tiết sao lấp lánh trang trí nền -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg class="star-twinkle absolute top-8 left-[6%] w-7 h-7 text-pastelYellow" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+    <svg class="star-twinkle absolute top-24 right-[8%] w-6 h-6 text-pastelPink" style="animation-delay: 1s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+    <svg class="star-twinkle absolute bottom-20 left-[10%] w-8 h-8 text-pastelMint" style="animation-delay: 1.8s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+    <svg class="star-twinkle absolute bottom-32 right-[12%] w-6 h-6 text-pastelBlue" style="animation-delay: 0.6s" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+    </svg>
+  </div>
+
+  <!-- Layer chứa các Comment Sticker bay lướt ngang màn hình Máy Chủ -->
+  <div id="danmakuLayer" class="fixed inset-0 pointer-events-none overflow-hidden z-40" aria-hidden="true"></div>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH KHÓA MÃ PIN MÁY CHỦ (NẾU BAN TỔ CHỨC ĐẶT MẬT KHẨU)          -->
+  <!-- ===================================================================== -->
+  <div id="hostPinOverlay" class="hidden fixed inset-0 z-50 bg-cream/90 backdrop-blur-lg flex items-center justify-center p-4">
+    <div class="sticker-card max-w-sm w-full p-6 text-center relative">
+      <div class="w-16 h-16 rounded-full bg-pastelPink-light text-pastelPink-dark flex items-center justify-center mx-auto mb-3 shadow-sticker-sm">
+        <i data-lucide="shield-check" class="w-8 h-8"></i>
+      </div>
+      <span class="px-3 py-0.5 rounded-full bg-pastelYellow-light text-pastelYellow-dark text-xs font-extrabold">
+        🔐 Khu vực Ban Tổ Chức
+      </span>
+      <h2 class="font-display text-2xl font-extrabold text-ink mt-2">Nhập Mã PIN Máy Chủ</h2>
+      <p class="text-xs text-inkLight mt-1 mb-4">Vui lòng nhập mã PIN để mở bảng điều khiển và màn hình trình chiếu</p>
+      <form onsubmit="verifyHostPin(event)" class="space-y-3">
+        <input type="password" id="hostPinInput" maxlength="12" placeholder="••••" autocomplete="off"
+          class="w-full px-4 py-3 text-center font-display text-xl tracking-[0.35em] font-extrabold bg-cream border-2 border-pastelPink/50 rounded-2xl focus:outline-none focus:border-pastelPink-dark" />
+        <p id="hostPinError" class="hidden text-xs font-bold text-red-500">Mã PIN chưa chính xác, vui lòng thử lại!</p>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-pastelPink-dark hover:bg-pastelPink text-white font-display font-bold text-sm shadow-sticker-sm cursor-pointer">
+          Mở khóa Máy Chủ ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH 1: MÁY KHÁCH TỐI GIẢN (?mode=guest&zone=1..4)                -->
+  <!-- Thiết kế kiểu vé cuộn phim 35mm / Polaroid Scrapbook cho từng Nhóm    -->
+  <!-- ===================================================================== -->
+  <main id="guestView" class="hidden relative z-10 max-w-md mx-auto px-4 py-4 sm:py-6 min-h-screen flex flex-col justify-between gap-4">
+    
+    <!-- Thanh trạng thái Live Status Pill trên cùng -->
+    <header class="flex items-center justify-between gap-2 px-1">
+      <div id="guestStatusPill" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border-2 border-pastelMint-light shadow-sticker-sm text-xs font-extrabold text-pastelMint-dark transition-all">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pastelMint opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pastelMint-dark"></span>
+        </span>
+        <span>ĐANG MỞ BÌNH CHỌN</span>
+      </div>
+
+      <div id="guestSyncPill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 border border-gray-100 text-[11px] font-bold text-inkLight shadow-2xs">
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pastelYellow-dark"></i>
+        <span id="guestExhibitionMiniTitle" class="truncate max-w-[170px]">Hoạt động trải nghiệm hướng nghiệp lớp 11A5</span>
+      </div>
+    </header>
+
+    <!-- Khung Nội Dung Chính của Khách (Có lớp phủ khóa khi Host đóng vote) -->
+    <div class="relative flex-1 flex flex-col justify-center gap-4">
+      
+      <!-- Lớp phủ kính mờ (Frosted-glass Lock Overlay) khi Host ĐÓNG VOTE -->
+      <div id="guestClosedOverlay" class="hidden absolute inset-0 z-30 rounded-[28px] bg-white/80 backdrop-blur-md border-4 border-white shadow-sticker flex flex-col items-center justify-center p-6 text-center transition-all">
+        <div class="w-20 h-20 rounded-full bg-pastelYellow-light text-pastelYellow-dark flex items-center justify-center mb-4 shadow-sticker-sm animate-bounce">
+          <i data-lucide="lock" class="w-10 h-10"></i>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-pastelPink-light text-pastelPink-dark text-xs font-extrabold mb-2">
+          ⏸️ Tạm ngưng nhận tương tác
+        </span>
+        <h2 class="font-display text-2xl font-extrabold text-ink leading-snug">
+          Cổng bình chọn đã tạm đóng
+        </h2>
+        <p class="font-hand text-lg text-inkLight mt-1.5 max-w-xs">
+          Cảm ơn bạn đã đồng hành bình chọn và lan tỏa thông điệp Du lịch xanh cùng lớp 11A5! 🌱✨
+        </p>
+      </div>
+
+      <!-- THẺ 1: VÉ CUỘN PHIM 35MM & NÚT THẢ TIM SQUISHY 3D -->
+      <section id="guestTicketCard" class="relative rounded-[28px] p-1.5 shadow-sticker transition-all duration-300" style="background: #3B3340;">
+        <!-- Dải lỗ đục phim 35mm phía trên -->
+        <div class="film-sprockets my-1.5 px-2"></div>
+
+        <!-- Ruột thẻ Polaroid màu pastel động theo Nhóm -->
+        <div id="guestTicketInner" class="relative bg-white rounded-[22px] p-5 sm:p-6 text-center overflow-hidden">
+          <!-- Băng dính Washi Tape trang trí -->
+          <div id="guestCardTape" class="washi-tape bg-pastelPink -top-2.5 left-1/2 -translate-x-1/2 -rotate-2"></div>
+
+          <!-- Huy hiệu Nhóm & Bộ đếm cá nhân -->
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <span id="guestZoneBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold shadow-2xs">
+              🎞️ NHÓM 01
+            </span>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-cream border border-gray-200/80 text-xs font-bold text-inkLight">
+              <span>Bạn đã thả:</span>
+              <strong id="personalHeartCount" class="font-display text-sm text-pastelPink-dark tabular-nums">0</strong>
+              <span>tim</span>
+            </span>
+          </div>
+
+          <!-- Tên Nhóm & Mô tả viết tay dễ thương -->
+          <h1 id="guestZoneName" class="font-display text-2xl sm:text-[28px] font-extrabold text-ink leading-tight">
+            Nhóm 1: Kiến nghị Du lịch xanh
+          </h1>
+          <p id="guestZoneDesc" class="font-hand text-base sm:text-lg text-inkLight mt-1 mb-4 px-1 leading-snug">
+            Những đề xuất thiết thực giúp bảo vệ cảnh quan và phát triển du lịch bền vững.
+          </p>
+
+          <!-- Bộ đếm Tổng Tim Realtime của Nhóm -->
+          <div class="inline-flex items-center gap-2.5 bg-cream px-5 py-2 rounded-2xl border-2 border-dashed border-gray-200 mb-5 shadow-2xs">
+            <span class="text-2xl animate-pulse">💖</span>
+            <div class="text-left leading-none">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-inkLight block">Tổng tim nhóm</span>
+              <div class="flex items-baseline gap-1 mt-0.5">
+                <span id="guestHeartCount" class="font-display text-3xl sm:text-4xl font-extrabold text-ink tabular-nums">0</span>
+                <span class="text-xs font-bold text-inkLight">lượt</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khu vực Nút Thả Tim Khổng Lồ + Huy hiệu Combo -->
+          <div class="relative flex flex-col items-center justify-center py-1">
+            <!-- Huy hiệu Combo nổi lên khi chạm liên tục -->
+            <div id="comboBadge" class="opacity-0 scale-75 pointer-events-none absolute -top-4 right-4 sm:right-8 z-20 px-3 py-1 rounded-full bg-pastelYellow text-white font-display font-extrabold text-xs sm:text-sm shadow-sticker-sm rotate-12 transition-all duration-200">
+              x2 Yêu thích! 🔥
+            </div>
+
+            <!-- Vùng chứa nút & hiệu ứng Ripple -->
+            <div id="heartBtnWrapper" class="relative flex items-center justify-center">
+              <button id="bigHeartBtn" onclick="handleHeartClick(event)"
+                class="heart-spring-btn relative z-10 group w-36 h-36 sm:w-40 sm:h-40 rounded-full bg-gradient-to-b from-[#FF9EBB] via-[#FF85A1] to-[#FB6F92] border-[5px] border-white shadow-heart-btn flex flex-col items-center justify-center text-white cursor-pointer select-none focus:outline-none">
+                <!-- Điểm sáng bóng 3D trên nút -->
+                <div class="absolute top-3 left-6 w-10 h-4 bg-white/45 rounded-full -rotate-25 pointer-events-none"></div>
+                <div class="absolute bottom-3.5 right-7 w-4 h-2 bg-white/25 rounded-full -rotate-25 pointer-events-none"></div>
+
+                <svg class="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-sm transition-transform duration-150 group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span id="bigHeartBtnLabel" class="font-display font-extrabold text-sm sm:text-base tracking-wider mt-0.5 drop-shadow-2xs">
+                  THẢ TIM
+                </span>
+              </button>
+            </div>
+
+            <!-- Dòng phản hồi sinh động -->
+            <div id="guestFeedbackToast" class="h-6 mt-3 flex items-center justify-center">
+              <span class="text-xs font-bold text-inkLight">Chạm liên tục để tích combo tim cho nhóm nhé! ✨</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dải lỗ đục phim 35mm phía dưới -->
+        <div class="film-sprockets my-1.5 px-2"></div>
+      </section>
+
+      <!-- THẺ 2: GIẤY NOTE STICKY GỬI LỜI NHẮN BAY LÊN MÀN HÌNH -->
+      <section id="guestCommentCard" class="relative sticker-card p-5 bg-[#FFFDF7] transition-opacity duration-300">
+        <div class="washi-tape bg-pastelMint -top-2.5 left-6 -rotate-3"></div>
+        <div class="washi-tape bg-pastelYellow -top-2.5 right-6 rotate-3"></div>
+
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="font-display text-base sm:text-lg font-extrabold text-ink flex items-center gap-1.5">
+            <span>💌 Giấy Note Gửi Màn Hình</span>
+          </h2>
+          <span class="font-hand text-sm text-inkLight">Sẽ bay trực tiếp lên máy chiếu!</span>
+        </div>
+
+        <form id="commentForm" onsubmit="handleCommentSubmit(event)" class="space-y-2.5">
+          <!-- Tên người gửi (lưu tự động trong phiên) -->
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm">🏷️</span>
+            <input type="text" id="visitorNameInput" maxlength="28" placeholder="Tên của bạn (Mặc định: Khách tham quan)"
+              class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm font-bold bg-white border-2 border-gray-200/80 rounded-2xl focus:outline-none focus:border-pastelPink transition-colors placeholder:text-gray-400" />
+          </div>
+
+          <!-- Các chip cảm xúc / câu chúc nhanh 1 chạm -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <button type="button" onclick="applyQuickChip('🌱 Ý tưởng xanh!')" class="emoji-quick-btn shrink-0 px-2.5 py-1 text-xs font-bold bg-pastelMint-light/80 hover:bg-pastelMint-light text-ink rounded-full border border-pastelMint/40 transition active:scale-95 cursor-pointer">
+              🌱 Ý tưởng xanh!
+            </button>
+            <button type="button" onclick="applyQuickChip('✨ Rất thiết thực!')" class="emoji-quick-btn shrink-0 px-2.5 py-1 text-xs font-bold bg-pastelYellow-light/80 hover:bg-pastelYellow-light text-ink rounded-full border border-pastelYellow/40 transition active:scale-95 cursor-pointer">
+              ✨ Rất thiết thực!
+            </button>
+            <button type="button" onclick="applyQuickChip('🌍 Lan tỏa mạnh mẽ!')" class="emoji-quick-btn shrink-0 px-2.5 py-1 text-xs font-bold bg-pastelBlue-light/80 hover:bg-pastelBlue-light text-ink rounded-full border border-pastelBlue/40 transition active:scale-95 cursor-pointer">
+              🌍 Lan tỏa mạnh mẽ!
+            </button>
+            <button type="button" onclick="applyQuickChip('💖 Ủng hộ hết mình!')" class="emoji-quick-btn shrink-0 px-2.5 py-1 text-xs font-bold bg-pastelPink-light/80 hover:bg-pastelPink-light text-ink rounded-full border border-pastelPink/40 transition active:scale-95 cursor-pointer">
+              💖 Ủng hộ hết mình!
+            </button>
+          </div>
+
+          <!-- Ô nhập nội dung lời nhắn -->
+          <div class="relative">
+            <textarea id="visitorCommentInput" rows="2" maxlength="120" required placeholder="Viết vài dòng cảm nhận dễ thương gửi tới nhóm..."
+              class="w-full px-3.5 py-2.5 text-sm font-semibold bg-white border-2 border-gray-200/80 rounded-2xl focus:outline-none focus:border-pastelPink transition-colors resize-none placeholder:text-gray-400"></textarea>
+            <span id="charCounter" class="absolute bottom-2 right-3 text-[11px] font-extrabold text-gray-400">0/120</span>
+          </div>
+
+          <!-- Nút Gửi bay lên màn hình -->
+          <button type="submit" id="submitCommentBtn"
+            class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-pastelPink-dark to-[#FF758F] hover:opacity-95 text-white font-display font-extrabold text-sm sm:text-base shadow-sticker-sm flex items-center justify-center gap-2 active:scale-98 transition-all cursor-pointer">
+            <span>Gửi lời nhắn bay lên màn hình</span>
+            <span id="sendRocketIcon" class="text-base">🚀</span>
+          </button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Footer Huy hiệu khóa cố định theo Link Nhóm được chia sẻ -->
+    <footer class="text-center pb-1">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/80 border border-gray-200/70 text-[11px] font-bold text-inkLight shadow-2xs">
+        <i data-lucide="ticket" class="w-3.5 h-3.5 text-pastelPink-dark"></i>
+        <span id="guestFooterZoneLock">Thẻ bình chọn cố định: Nhóm 01</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH 2: MÁY TÍNH CHỦ / TRÌNH CHIẾU (?mode=host hoặc mặc định)       -->
+  <!-- ===================================================================== -->
+  <div id="hostView" class="hidden relative z-10 max-w-[1520px] mx-auto px-4 sm:px-6 lg:px-8 py-5 min-h-screen flex flex-col justify-between gap-5">
+    
+    <!-- Header Thanh Công Cụ Máy Chủ -->
+    <header id="hostHeaderBar" class="sticker-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-4 transition-all">
+      <!-- Tên Triển Lãm & Thống kê tổng -->
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pastelPink to-pastelYellow flex items-center justify-center text-white shadow-sticker-sm shrink-0">
+          <i data-lucide="film" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="hostExhibitionTitle" contenteditable="true" onblur="updateExhibitionTitle(this.innerText)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"
+              title="Bấm vào để sửa tên chương trình"
+              class="font-display text-xl sm:text-2xl font-bold text-ink outline-none focus:bg-pastelYellow-light/60 px-1.5 -mx-1.5 rounded-lg transition cursor-text">
+              Hoạt động trải nghiệm hướng nghiệp lớp 11A5
+            </h1>
+            <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-pastelBlue-light text-pastelBlue-dark">
+              <span class="w-2 h-2 rounded-full bg-pastelBlue-dark animate-pulse"></span>
+              <span id="connectionStatusText">Realtime Nội Bộ</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-4 text-xs sm:text-sm font-bold text-inkLight mt-0.5">
+            <span class="flex items-center gap-1 text-pastelPink-dark">
+              <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+              Tổng tim: <strong id="hostTotalHearts" class="font-display text-base text-ink tabular-nums">0</strong>
+            </span>
+            <span class="flex items-center gap-1 text-pastelBlue-dark">
+              <i data-lucide="message-circle-heart" class="w-4 h-4"></i>
+              Bình luận: <strong id="hostTotalComments" class="font-display text-base text-ink tabular-nums">0</strong>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Các Nút Điều Khiển Ban Tổ Chức -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- NÚT CÔNG TẮC MỞ / ĐÓNG VOTE NỔI BẬT -->
+        <button id="toggleVoteStatusBtn" onclick="toggleVotingOpen()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl font-display font-bold text-xs sm:text-sm transition-all shadow-sticker-sm cursor-pointer">
+          <i id="voteStatusIcon" data-lucide="unlock" class="w-4 h-4"></i>
+          <span id="voteStatusLabel">ĐANG MỞ VOTE</span>
+        </button>
+
+        <!-- NÚT CHIA SẺ LINK & MÃ QR 4 MÁY KHÁCH -->
+        <button onclick="openShareModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-pastelPink-light hover:bg-pastelPink text-ink hover:text-white font-bold text-xs sm:text-sm transition shadow-sticker-sm cursor-pointer">
+          <i data-lucide="share-2" class="w-4 h-4"></i>
+          <span>Chia sẻ Link Khách</span>
+        </button>
+
+        <!-- NÚT NGĂN KÉO QUẢN LÝ BÌNH LUẬN -->
+        <button onclick="toggleCommentDrawer()" class="relative inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-pastelMint-light hover:bg-pastelMint text-ink hover:text-white font-bold text-xs sm:text-sm transition shadow-sticker-sm cursor-pointer">
+          <i data-lucide="messages-square" class="w-4 h-4"></i>
+          <span>Quản lý Comment</span>
+          <span id="drawerCommentBadge" class="ml-0.5 px-1.5 py-0.2 rounded-full bg-white text-ink text-[11px] font-extrabold">0</span>
+        </button>
+
+        <button id="simToggleBtn" onclick="toggleSimulation()" class="host-toolbar-extra inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-pastelYellow-light hover:bg-pastelYellow text-ink hover:text-white font-bold text-xs sm:text-sm transition shadow-sticker-sm cursor-pointer">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="simBtnText">Test Bay Tim/Chữ</span>
+        </button>
+
+        <button onclick="openSettingsModal()" class="host-toolbar-extra inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-pastelBlue-light hover:bg-pastelBlue text-ink hover:text-white font-bold text-xs sm:text-sm transition shadow-sticker-sm cursor-pointer">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          <span class="hidden xl:inline">Tùy chỉnh & Kết nối</span>
+        </button>
+
+        <button onclick="openResetModal()" class="host-toolbar-extra inline-flex items-center gap-1.5 px-3 py-2.5 rounded-2xl bg-gray-100 hover:bg-red-100 text-inkLight hover:text-red-600 font-bold text-xs sm:text-sm transition cursor-pointer" title="Reset số liệu">
+          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+        </button>
+
+        <!-- NÚT TOÀN MÀN HÌNH CHIẾU LỚN -->
+        <button onclick="toggleFullscreen()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-ink hover:bg-ink/85 text-white font-display font-bold text-xs sm:text-sm transition shadow-sticker-sm cursor-pointer" title="Toàn màn hình máy chiếu">
+          <i id="fullscreenIcon" data-lucide="maximize" class="w-4 h-4"></i>
+          <span id="fullscreenLabel">Toàn màn hình</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KHU VỰC CHÍNH: BIỂU ĐỒ CUỘN PHIM 35MM 4 NHÓM CỠ LỚN CHO MÀN CHIẾU -->
+    <section class="flex-1 flex flex-col justify-center" aria-label="Biểu đồ cuộn phim 4 nhóm">
+      <div class="filmstrip-container">
+        <!-- Dải lỗ đục phim trên -->
+        <div class="film-sprockets mb-4"></div>
+
+        <!-- 4 Khung ảnh 35mm tương ứng 4 Nhóm -->
+        <div id="filmFramesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Render động bằng JS -->
+        </div>
+
+        <!-- Dải lỗ đục phim dưới -->
+        <div class="film-sprockets mt-4"></div>
+      </div>
+    </section>
+
+    <!-- Dải chú thích chân trang gọn nhẹ trên màn chiếu -->
+    <footer class="flex flex-wrap items-center justify-between gap-2 px-2 text-xs font-bold text-inkLight">
+      <div class="flex items-center gap-2">
+        <span>✨ Bình luận mới từ 4 máy khách sẽ tự động bay lướt qua màn hình trình chiếu</span>
+      </div>
+      <div id="footerVotingHint" class="text-pastelMint-dark">
+        ● Cổng bình chọn đang mở — Sẵn sàng nhận tương tác
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- NGĂN KÉO (DRAWER) QUẢN LÝ & XÓA BÌNH LUẬN CHO CHỦ SỰ KIỆN             -->
+  <!-- ===================================================================== -->
+  <div id="commentDrawerBackdrop" onclick="toggleCommentDrawer(false)" class="hidden fixed inset-0 z-50 bg-ink/30 backdrop-blur-xs transition-opacity"></div>
+  <aside id="commentDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-cream shadow-2xl border-l-4 border-white transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-white border-b-2 border-dashed border-gray-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-lg font-bold text-ink flex items-center gap-1.5">
+          <span>📌 Quản Lý Bình Luận</span>
+        </h3>
+        <p class="text-xs text-inkLight">Xem lại, phát lại lên màn chiếu hoặc xóa bình luận</p>
+      </div>
+      <button onclick="toggleCommentDrawer(false)" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-pastelPink-light flex items-center justify-center text-ink cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Bộ lọc theo nhóm -->
+    <div id="commentFilterTabs" class="px-5 py-3 bg-paper border-b border-gray-100 flex flex-wrap items-center gap-1.5">
+      <!-- Render động bằng JS -->
+    </div>
+
+    <!-- Danh sách bình luận -->
+    <div id="commentsWall" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Render động bằng JS -->
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CHIA SẺ LINK & MÃ QR CHO 4 MÁY KHÁCH                         -->
+  <!-- ===================================================================== -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sticker-card max-w-4xl w-full p-6 relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeModal('shareModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-pastelPink-light flex items-center justify-center text-ink cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div class="text-center mb-4">
+        <span class="inline-block px-3 py-1 rounded-full bg-pastelPink-light text-pastelPink-dark text-xs font-bold mb-1">🔗 Chia sẻ cho 4 máy khách</span>
+        <h3 class="font-display text-2xl font-bold text-ink">Link & Mã QR Dành Cho 4 Nhóm</h3>
+        <p class="text-xs sm:text-sm text-inkLight mt-1">Tự động đính kèm cấu hình Firebase vào link & mã QR để khách mở lên là đồng bộ tức thì</p>
+      </div>
+
+      <!-- Cảnh báo thông minh khi đang chạy trong môi trường blob: / preview tạm thời -->
+      <div id="blobWarningBanner" class="hidden mb-4 p-4 rounded-2xl bg-pastelYellow-light/85 border-2 border-pastelYellow/60 text-xs text-ink space-y-2.5">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div class="flex items-start gap-2 flex-1 min-w-[240px]">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-pastelYellow-dark shrink-0 mt-0.5"></i>
+            <div>
+              <p class="font-extrabold text-ink">Bạn đang mở web ở khung xem trước tạm thời (blob:)</p>
+              <p class="text-inkLight mt-0.5">Link tạm thời không thể mở trên điện thoại khác. Hãy tải file <strong>index.html</strong> về để đưa lên host (Vercel / Netlify / GitHub Pages) hoặc nhập trước Domain thật bên dưới để tạo sẵn mã QR!</p>
+            </div>
+          </div>
+          <button onclick="downloadStandaloneHtml()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pastelPink-dark hover:bg-pastelPink text-white font-display font-bold text-xs shadow-sticker-sm cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Tải về file index.html</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+          <label for="customDeployDomainInput" class="text-[11px] font-extrabold text-ink shrink-0">🌐 Domain thật (tùy chọn):</label>
+          <input type="url" id="customDeployDomainInput" oninput="handleDeployDomainChange(this.value)"
+            placeholder="Ví dụ: https://trienlam-cua-ban.vercel.app"
+            class="flex-1 px-3 py-1.5 text-xs font-bold bg-white border border-pastelYellow-dark/40 rounded-xl focus:outline-none focus:border-pastelPink-dark" />
+        </div>
+      </div>
+
+      <div id="shareGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Render 4 thẻ Link + QR bằng JS -->
+      </div>
+
+      <!-- Khung cảnh báo & công cụ hỗ trợ khi chạy trên blob: / file:// hoặc domain tùy chỉnh -->
+      <div id="shareEnvHelperBox" class="mt-5 p-4 rounded-2xl bg-pastelYellow-light/75 border-2 border-pastelYellow/50 text-xs text-ink space-y-3">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-pastelYellow-dark shrink-0 mt-0.5"></i>
+          <div class="flex-1">
+            <p id="shareEnvWarningTitle" class="font-extrabold text-sm text-ink">Hướng dẫn chia sẻ link cho 4 máy khách & đồng bộ đa thiết bị</p>
+            <p id="shareEnvWarningDesc" class="mt-0.5 text-inkLight leading-relaxed">
+              Nếu bạn đang mở từ link tạm <code class="px-1 py-0.5 rounded bg-white/80 font-bold">blob:</code> hoặc <code class="px-1 py-0.5 rounded bg-white/80 font-bold">file://</code>, hãy nhập sẵn domain host thật bên dưới để tạo link/QR chuẩn, hoặc tải file <code class="px-1 py-0.5 rounded bg-white/80 font-bold">index.html</code> về để deploy.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center pt-1">
+          <div class="md:col-span-7">
+            <label for="customShareDomainInput" class="block text-[11px] font-extrabold text-ink mb-1">
+              Domain triển khai thật (tùy chọn ghi đè link & mã QR)
+            </label>
+            <div class="flex gap-1.5">
+              <input type="url" id="customShareDomainInput" oninput="handleCustomDomainInput(this.value)"
+                placeholder="Ví dụ: https://trien-lam-cua-ban.vercel.app"
+                class="flex-1 px-3 py-2 text-xs font-bold bg-white border-2 border-white focus:border-pastelPink rounded-xl outline-none" />
+              <button type="button" onclick="clearCustomShareDomain()"
+                class="px-3 py-2 rounded-xl bg-white/90 hover:bg-white text-inkLight hover:text-ink font-bold text-xs cursor-pointer">
+                Tự động
+              </button>
+            </div>
+          </div>
+
+          <div class="md:col-span-5 flex flex-wrap md:justify-end items-center gap-2 md:pt-5">
+            <button type="button" onclick="downloadStandaloneHtml()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-pastelMint-dark hover:bg-pastelMint text-white font-display font-bold text-xs shadow-xs cursor-pointer">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Tải về index.html</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1B: XEM THỬ NHANH GIAO DIỆN KHÁCH NGAY TRONG PHIÊN (KHÔNG LỖI BLOB) -->
+  <!-- ===================================================================== -->
+  <div id="guestPreviewModal" class="hidden fixed inset-0 z-50 bg-ink/50 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="sticker-card max-w-md w-full p-4 sm:p-5 relative flex flex-col max-h-[94vh]">
+      <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b-2 border-dashed border-gray-100">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full bg-pastelPink-light text-pastelPink-dark text-[11px] font-extrabold">
+            📱 Xem thử giao diện khách
+          </span>
+          <h3 id="guestPreviewTitle" class="font-display text-lg font-bold text-ink mt-0.5">Nhóm 1</h3>
+        </div>
+        <button type="button" onclick="closeGuestPreviewModal()" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-pastelPink-light flex items-center justify-center text-ink cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto rounded-2xl bg-cream/70 border border-gray-200/80 p-2">
+        <iframe id="guestPreviewIframe" title="Xem thử giao diện khách" class="w-full h-[640px] max-h-[72vh] rounded-xl border-0 bg-transparent"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CÀI ĐẶT TÊN NHÓM, MÀU SẮC & FIREBASE REALTIME                -->
+  <!-- ===================================================================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sticker-card max-w-2xl w-full p-6 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('settingsModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-gray-100 hover:bg-pastelPink-light flex items-center justify-center text-ink cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <h3 class="font-display text-2xl font-bold text-ink mb-1">🎨 Cài Đặt Nhóm & Đồng Bộ Cloud</h3>
+      <p class="text-xs text-inkLight mb-5">Tùy chỉnh tên gọi, mô tả, màu pastel cho 4 nhóm hoặc kết nối Firebase Realtime Database.</p>
+
+      <!-- Phần 1: Tùy chỉnh 4 nhóm -->
+      <div class="space-y-3 mb-6">
+        <h4 class="font-display font-bold text-sm text-ink uppercase tracking-wider">1. Thông tin & Màu sắc 4 Nhóm</h4>
+        <div id="zoneSettingsList" class="space-y-3">
+          <!-- Render động bằng JS -->
+        </div>
+      </div>
+
+      <!-- Phần 2: Cấu hình Firebase Realtime Database -->
+      <div class="p-4 rounded-2xl bg-pastelBlue-light/40 border-2 border-pastelBlue-light space-y-3 mb-5">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="font-display font-bold text-sm text-ink flex items-center gap-1.5">
+            <i data-lucide="cloud" class="w-4 h-4 text-pastelBlue-dark"></i>
+            <span>2. Kết nối Firebase Realtime Database (Đa thiết bị)</span>
+          </h4>
+          <span id="firebaseBadgeStatus" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-inkLight">Chưa kết nối</span>
+        </div>
+        <p class="text-xs text-inkLight leading-relaxed">
+          Tạo miễn phí một <strong>Realtime Database</strong> trên Firebase Console (chế độ Test mode), sau đó dán đường dẫn URL vào ô bên dưới:
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input type="url" id="firebaseUrlInput" placeholder="Ví dụ: https://trien-lam-cua-ban-default-rtdb.asia-southeast1.firebasedatabase.app"
+            class="flex-1 px-3.5 py-2 text-xs sm:text-sm font-semibold bg-white border-2 border-pastelBlue/40 rounded-xl focus:outline-none focus:border-pastelBlue-dark" />
+          <button type="button" onclick="testFirebaseConnection()" id="testFirebaseBtn"
+            class="px-3.5 py-2 rounded-xl bg-pastelBlue hover:bg-pastelBlue-dark text-white font-display font-bold text-xs sm:text-sm whitespace-nowrap shadow-xs cursor-pointer">
+            Kiểm tra kết nối
+          </button>
+        </div>
+        <p id="firebaseTestResult" class="hidden text-xs font-bold px-3 py-2 rounded-xl bg-white/90"></p>
+      </div>
+
+      <!-- Phần 3: Mã PIN bảo vệ Máy Chủ (Tùy chọn) -->
+      <div class="p-4 rounded-2xl bg-pastelPink-light/40 border-2 border-pastelPink-light space-y-2 mb-6">
+        <h4 class="font-display font-bold text-sm text-ink flex items-center gap-1.5">
+          <i data-lucide="shield" class="w-4 h-4 text-pastelPink-dark"></i>
+          <span>3. Mã PIN bảo vệ giao diện Máy Chủ (Tùy chọn)</span>
+        </h4>
+        <p class="text-xs text-inkLight">
+          Đặt mã PIN (ví dụ: 1234) để tránh khách tò mò xóa đuôi link mở nhầm bảng điều khiển Máy Chủ. Để trống nếu không cần.
+        </p>
+        <input type="text" id="hostPinSettingInput" maxlength="12" placeholder="Để trống nếu không đặt mã PIN"
+          class="w-full px-3.5 py-2 text-xs sm:text-sm font-bold bg-white border-2 border-pastelPink/40 rounded-xl focus:outline-none focus:border-pastelPink-dark" />
+      </div>
+
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeModal('settingsModal')" class="px-4 py-2 rounded-2xl bg-gray-100 hover:bg-gray-200 text-ink font-bold text-sm cursor-pointer">Hủy</button>
+        <button onclick="saveSettings()" class="px-5 py-2 rounded-2xl bg-pastelPink-dark hover:bg-pastelPink text-white font-display font-bold text-sm shadow-sticker-sm cursor-pointer">
+          Lưu & Đồng bộ Cloud ✨
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: XÁC NHẬN RESET DỮ LIỆU                                       -->
+  <!-- ===================================================================== -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-ink/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="sticker-card max-w-sm w-full p-6 text-center">
+      <div class="w-14 h-14 rounded-full bg-red-100 text-red-500 flex items-center justify-center mx-auto mb-3">
+        <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+      </div>
+      <h3 class="font-display text-xl font-bold text-ink mb-1">Đặt lại toàn bộ dữ liệu?</h3>
+      <p class="text-xs text-inkLight mb-5">Tất cả lượt thả tim và bình luận của 4 nhóm sẽ được đưa về 0. Hành động này không thể hoàn tác.</p>
+      <div class="flex items-center justify-center gap-2">
+        <button onclick="closeModal('resetModal')" class="flex-1 py-2.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-ink font-bold text-sm cursor-pointer">Giữ lại</button>
+        <button onclick="confirmResetData()" class="flex-1 py-2.5 rounded-2xl bg-red-500 hover:bg-red-600 text-white font-display font-bold text-sm shadow-sticker-sm cursor-pointer">Xóa & Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: HOST/GUEST SEPARATION, VOTE LOCK & DANMAKU MARQUEE  -->
+  <!-- ===================================================================== -->
+  <script>
+    // ---------------------------------------------------------------------
+    // 1. CẤU HÌNH MÀU PASTEL & DỮ LIỆU KHỞI TẠO
+    // ---------------------------------------------------------------------
+    const PASTEL_PALETTES = {
+      pink: {
+        label: 'Hồng Phấn',
+        bgLight: '#FFE5EC',
+        main: '#FF8FAB',
+        dark: '#FB6F92',
+        barGradient: 'from-[#FFB3C6] to-[#FB6F92]',
+        tape: 'rgba(255, 143, 171, 0.8)'
+      },
+      mint: {
+        label: 'Xanh Bạc Hà',
+        bgLight: '#D8F8E1',
+        main: '#57CC99',
+        dark: '#38A3A5',
+        barGradient: 'from-[#80ED99] to-[#38A3A5]',
+        tape: 'rgba(87, 204, 153, 0.8)'
+      },
+      blue: {
+        label: 'Xanh Da Trời',
+        bgLight: '#D8EEFE',
+        main: '#4EA8DE',
+        dark: '#3A86FF',
+        barGradient: 'from-[#90E0EF] to-[#3A86FF]',
+        tape: 'rgba(78, 168, 222, 0.8)'
+      },
+      yellow: {
+        label: 'Vàng Kem',
+        bgLight: '#FFF3B0',
+        main: '#F4A261',
+        dark: '#E76F51',
+        barGradient: 'from-[#FFE169] to-[#F4A261]',
+        tape: 'rgba(244, 162, 97, 0.8)'
+      }
+    };
+
+    const STORAGE_KEY = 'pastel_exhibition_state_11a5';
+    const FIREBASE_URL_KEY = 'pastel_exhibition_firebase_url';
+    const HOST_PIN_KEY = 'pastel_exhibition_host_pin';
+    const CUSTOM_DOMAIN_KEY = 'pastel_exhibition_custom_domain';
+    const CHANNEL_NAME = 'pastel_exhibition_realtime_channel_11a5';
+
+    const DEFAULT_STATE = {
+      title: 'Hoạt động trải nghiệm hướng nghiệp lớp 11A5',
+      isVotingOpen: true,
+      zones: [
+        { id: 1, name: 'Nhóm 1: Kiến nghị Du lịch xanh', desc: 'Những đề xuất thiết thực giúp bảo vệ cảnh quan và phát triển du lịch bền vững.', color: 'pink', hearts: 18 },
+        { id: 2, name: 'Nhóm 2: Bản đồ Hành động xanh', desc: 'Định vị các điểm đến thân thiện môi trường và hành trình trải nghiệm xanh.', color: 'mint', hearts: 24 },
+        { id: 3, name: 'Nhóm 3: 3 Không - 3 Nên khi du lịch xanh', desc: 'Bộ quy tắc ứng xử văn minh dành cho du khách trẻ yêu thiên nhiên.', color: 'blue', hearts: 15 },
+        { id: 4, name: 'Nhóm 4: Chiến dịch Truyền thông xanh', desc: 'Lan tỏa lối sống xanh và cảm hứng du lịch có trách nhiệm tới cộng đồng.', color: 'yellow', hearts: 21 }
+      ],
+      comments: [
+        { id: 'c_init_1', zoneId: 2, author: 'Minh Anh 11A5', text: 'Bản đồ hành động xanh trực quan và dễ áp dụng thực tế quá! 🌱✨', time: Date.now() - 180000 },
+        { id: 'c_init_2', zoneId: 1, author: 'Hoàng Nam 11A5', text: 'Các kiến nghị du lịch xanh của nhóm 1 rất sát với thực tiễn địa phương 💚', time: Date.now() - 90000 }
+      ]
+    };
+
+    function loadInitialState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.zones) && parsed.zones.length === 4) {
+            return {
+              title: parsed.title || DEFAULT_STATE.title,
+              isVotingOpen: typeof parsed.isVotingOpen === 'boolean' ? parsed.isVotingOpen : true,
+              zones: parsed.zones,
+              comments: Array.isArray(parsed.comments) ? parsed.comments : []
+            };
+          }
+        }
+      } catch (e) {
+        console.warn('Không thể đọc dữ liệu localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = loadInitialState();
+    let currentMode = 'host';
+    let currentZoneId = 1;
+    let currentCommentFilter = 'all';
+    let personalHeartsGiven = 0;
+    let comboCount = 0;
+    let comboResetTimer = null;
+    let lastHeartTime = 0;
+    let rapidClickStreak = 0;
+
+    let simulationInterval = null;
+    let firebasePollInterval = null;
+    let firebaseEventSource = null;
+    let firebaseDbUrl = localStorage.getItem(FIREBASE_URL_KEY) || '';
+    let customShareDomain = localStorage.getItem(CUSTOM_DOMAIN_KEY) || '';
+    let pendingZoneHeartIncrements = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    let heartBatchTimer = null;
+    let hostPinCode = localStorage.getItem(HOST_PIN_KEY) || '';
+    let isHostUnlocked = false;
+    let danmakuLaneIndex = 0;
+    const seenCommentIds = new Set(appState.comments.map(c => c.id));
+
+    const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel(CHANNEL_NAME) : null;
+
+    // ---------------------------------------------------------------------
+    // 2. ĐỒNG BỘ REALTIME (LOCALSTORAGE + BROADCASTCHANNEL + FIREBASE)
+    // ---------------------------------------------------------------------
+    function saveAndBroadcast(eventMeta = {}) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Lỗi lưu localStorage:', e);
+      }
+
+      if (broadcastChannel) {
+        broadcastChannel.postMessage({
+          state: appState,
+          meta: eventMeta,
+          timestamp: Date.now()
+        });
+      }
+
+      if (firebaseDbUrl && eventMeta.type !== 'HEART_ADDED') {
+        syncToFirebase();
+      }
+    }
+
+    function handleIncomingState(newState, meta) {
+      if (!newState || !Array.isArray(newState.zones)) return;
+
+      const prevZones = appState.zones.map(z => ({ id: z.id, hearts: z.hearts }));
+      appState = {
+        title: newState.title || appState.title,
+        isVotingOpen: typeof newState.isVotingOpen === 'boolean' ? newState.isVotingOpen : appState.isVotingOpen,
+        zones: newState.zones,
+        comments: Array.isArray(newState.comments) ? newState.comments : []
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (_) {}
+
+      if (currentMode === 'host') {
+        appState.zones.forEach(z => {
+          const old = prevZones.find(p => p.id === z.id);
+          if (old && z.hearts > old.hearts) {
+            spawnHostZoneHeartEffect(z.id);
+          }
+        });
+
+        appState.comments.forEach(c => {
+          if (!seenCommentIds.has(c.id)) {
+            seenCommentIds.add(c.id);
+            launchDanmakuComment(c);
+          }
+        });
+      }
+
+      if (meta && meta.type === 'HEART_ADDED' && meta.zoneId && currentMode === 'host') {
+        spawnHostZoneHeartEffect(meta.zoneId);
+      }
+
+      renderAll();
+    }
+
+    if (broadcastChannel) {
+      broadcastChannel.onmessage = (event) => {
+        if (event.data && event.data.state) {
+          handleIncomingState(event.data.state, event.data.meta);
+        }
+      };
+    }
+
+    window.addEventListener('storage', (e) => {
+      if (e.key === STORAGE_KEY && e.newValue) {
+        try {
+          handleIncomingState(JSON.parse(e.newValue), null);
+        } catch (_) {}
+      }
+    });
+
+    function cleanFirebaseUrl(rawUrl) {
+      if (!rawUrl || typeof rawUrl !== 'string') return '';
+      return rawUrl.trim().replace(/\/+$/, '');
+    }
+
+    function encodeFirebaseParam(url) {
+      try {
+        const cleaned = cleanFirebaseUrl(url);
+        if (!cleaned) return '';
+        return btoa(unescape(encodeURIComponent(cleaned)))
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeFirebaseParam(encoded) {
+      try {
+        if (!encoded || typeof encoded !== 'string') return '';
+        let base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4) {
+          base64 += '=';
+        }
+        const decoded = decodeURIComponent(escape(atob(base64)));
+        return cleanFirebaseUrl(decoded);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function queueFirebaseHeartIncrement(zoneId, amount = 1) {
+      const baseUrl = cleanFirebaseUrl(firebaseDbUrl);
+      if (!baseUrl) return;
+
+      pendingZoneHeartIncrements[zoneId] = (pendingZoneHeartIncrements[zoneId] || 0) + amount;
+
+      if (heartBatchTimer) return;
+      heartBatchTimer = setTimeout(async () => {
+        const batch = { ...pendingZoneHeartIncrements };
+        pendingZoneHeartIncrements = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        heartBatchTimer = null;
+
+        for (const [zIdStr, inc] of Object.entries(batch)) {
+          const zId = parseInt(zIdStr, 10);
+          if (!inc || inc <= 0) continue;
+
+          try {
+            const zoneIndex = appState.zones.findIndex(z => z.id === zId);
+            if (zoneIndex === -1) continue;
+
+            const currentZone = appState.zones[zoneIndex];
+            const heartEndpoint = `${baseUrl}/exhibitionState/zones/${zoneIndex}/hearts.json`;
+            const res = await fetch(heartEndpoint);
+            const remoteHearts = res.ok ? await res.json() : null;
+            const baseCount = typeof remoteHearts === 'number' ? remoteHearts : currentZone.hearts;
+            const nextHearts = Math.max(baseCount, currentZone.hearts) + inc;
+
+            await fetch(heartEndpoint, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(nextHearts)
+            });
+          } catch (err) {
+            console.warn('Lỗi cập nhật batch tim lên Firebase:', err);
+          }
+        }
+      }, 350);
+    }
+
+    async function syncToFirebase() {
+      const baseUrl = cleanFirebaseUrl(firebaseDbUrl);
+      if (!baseUrl) return;
+      try {
+        await fetch(`${baseUrl}/exhibitionState.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appState)
+        });
+      } catch (err) {
+        console.warn('Lỗi đồng bộ Firebase:', err);
+      }
+    }
+
+    async function pullFromFirebase() {
+      const baseUrl = cleanFirebaseUrl(firebaseDbUrl);
+      if (!baseUrl) return;
+      try {
+        const res = await fetch(`${baseUrl}/exhibitionState.json`);
+        if (!res.ok) return;
+        const remoteData = await res.json();
+        if (remoteData && Array.isArray(remoteData.zones)) {
+          handleIncomingState(remoteData, null);
+        }
+      } catch (err) {
+        console.warn('Đang chờ kết nối Firebase...', err);
+      }
+    }
+
+    function setupFirebasePolling() {
+      if (firebasePollInterval) clearInterval(firebasePollInterval);
+      if (firebaseEventSource) {
+        firebaseEventSource.close();
+        firebaseEventSource = null;
+      }
+
+      const statusText = document.getElementById('connectionStatusText');
+      const badgeStatus = document.getElementById('firebaseBadgeStatus');
+      const baseUrl = cleanFirebaseUrl(firebaseDbUrl);
+
+      if (baseUrl) {
+        if (statusText) statusText.textContent = 'Cloud Realtime (Firebase)';
+        if (badgeStatus) {
+          badgeStatus.textContent = 'Đã kết nối';
+          badgeStatus.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-pastelMint-light text-pastelMint-dark';
+        }
+
+        // Lắng nghe realtime qua REST SSE (EventSource) khi trình duyệt hỗ trợ
+        if (typeof EventSource !== 'undefined') {
+          try {
+            const sseUrl = `${baseUrl}/exhibitionState.json`;
+            firebaseEventSource = new EventSource(sseUrl);
+            firebaseEventSource.addEventListener('put', (event) => {
+              try {
+                const payload = JSON.parse(event.data);
+                if (payload && payload.path === '/' && payload.data && Array.isArray(payload.data.zones)) {
+                  handleIncomingState(payload.data, null);
+                } else {
+                  pullFromFirebase();
+                }
+              } catch (_) {}
+            });
+            firebaseEventSource.addEventListener('patch', () => {
+              pullFromFirebase();
+            });
+            firebaseEventSource.onerror = () => {
+              // Tự rơi về polling dự phòng nếu mạng/SSE gián đoạn
+            };
+          } catch (_) {}
+        }
+
+        pullFromFirebase();
+        firebasePollInterval = setInterval(pullFromFirebase, 900);
+      } else {
+        if (statusText) statusText.textContent = 'Realtime Nội Bộ (Tab)';
+        if (badgeStatus) {
+          badgeStatus.textContent = 'Chưa kết nối';
+          badgeStatus.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-white text-inkLight';
+        }
+      }
+    }
+
+    async function testFirebaseConnection() {
+      const inputEl = document.getElementById('firebaseUrlInput');
+      const resultEl = document.getElementById('firebaseTestResult');
+      const btnEl = document.getElementById('testFirebaseBtn');
+      const rawUrl = cleanFirebaseUrl(inputEl ? inputEl.value : firebaseDbUrl);
+
+      if (!rawUrl || (!rawUrl.startsWith('https://') && !rawUrl.startsWith('http://'))) {
+        resultEl.classList.remove('hidden');
+        resultEl.className = 'text-xs font-bold px-3 py-2 rounded-xl bg-red-50 text-red-600';
+        resultEl.textContent = '❌ Vui lòng nhập URL Firebase Realtime Database hợp lệ (bắt đầu bằng https://).';
+        return;
+      }
+
+      btnEl.disabled = true;
+      btnEl.textContent = 'Đang kiểm tra...';
+      resultEl.classList.remove('hidden');
+      resultEl.className = 'text-xs font-bold px-3 py-2 rounded-xl bg-white text-inkLight';
+      resultEl.textContent = '⏳ Đang thử đọc và ghi dữ liệu kiểm tra lên Firebase...';
+
+      try {
+        const testEndpoint = `${rawUrl}/exhibitionPing.json`;
+        const pingPayload = { connectedAt: Date.now(), source: 'host_test' };
+        const putRes = await fetch(testEndpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(pingPayload)
+        });
+        if (!putRes.ok) {
+          throw new Error(`HTTP ${putRes.status} — Kiểm tra lại Rules (Read/Write) trên Firebase Console.`);
+        }
+        const getRes = await fetch(testEndpoint);
+        if (!getRes.ok) {
+          throw new Error(`Không đọc được dữ liệu (HTTP ${getRes.status}).`);
+        }
+
+        resultEl.className = 'text-xs font-bold px-3 py-2 rounded-xl bg-pastelMint-light/80 text-pastelMint-dark';
+        resultEl.textContent = '✅ Kết nối Firebase Realtime Database thành công! Sẵn sàng đồng bộ đa thiết bị.';
+      } catch (err) {
+        resultEl.className = 'text-xs font-bold px-3 py-2 rounded-xl bg-red-50 text-red-600';
+        resultEl.textContent = `❌ Kết nối thất bại: ${err.message || 'Kiểm tra URL hoặc chế độ Test Mode của Firebase.'}`;
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = 'Kiểm tra kết nối';
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 3. ĐIỀU HƯỚNG TÁCH BIỆT HOST VÀ GUEST QUA URL PARAMS
+    // ---------------------------------------------------------------------
+    function parseUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const modeParam = params.get('mode');
+      const zoneParam = parseInt(params.get('zone'), 10);
+      const fbParam = params.get('fb');
+
+      if (zoneParam >= 1 && zoneParam <= 4) {
+        currentZoneId = zoneParam;
+      }
+
+      // Tự động nhận cấu hình Firebase từ link chia sẻ của Host nếu có
+      if (fbParam) {
+        const decodedFb = decodeFirebaseParam(fbParam);
+        if (decodedFb) {
+          firebaseDbUrl = decodedFb;
+          localStorage.setItem(FIREBASE_URL_KEY, firebaseDbUrl);
+        }
+      }
+
+      // Hỗ trợ cả ?mode=guest và ?mode=vote để tương thích link cũ
+      if (modeParam === 'guest' || modeParam === 'vote') {
+        currentMode = 'guest';
+      } else {
+        currentMode = 'host';
+      }
+
+      // Khôi phục số tim cá nhân đã thả cho nhóm này trong phiên
+      const savedPersonal = parseInt(sessionStorage.getItem(`personal_hearts_zone_${currentZoneId}`), 10);
+      personalHeartsGiven = isNaN(savedPersonal) ? 0 : savedPersonal;
+    }
+
+    function updateViewVisibility() {
+      const guestView = document.getElementById('guestView');
+      const hostView = document.getElementById('hostView');
+      const pinOverlay = document.getElementById('hostPinOverlay');
+
+      if (currentMode === 'guest') {
+        guestView.classList.remove('hidden');
+        hostView.classList.add('hidden');
+        if (pinOverlay) pinOverlay.classList.add('hidden');
+      } else {
+        guestView.classList.add('hidden');
+        hostView.classList.remove('hidden');
+        if (hostPinCode && !isHostUnlocked && pinOverlay) {
+          pinOverlay.classList.remove('hidden');
+        }
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 4. TƯƠNG TÁC MÀN HÌNH MÁY KHÁCH (THẢ TIM + GỬI BÌNH LUẬN)
+    // ---------------------------------------------------------------------
+    function spawnParticles(originX, originY, count = 6) {
+      const icons = ['💖', '✨', '🌸', '⭐', '💕', '🎀'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'floating-particle text-xl sm:text-2xl';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+
+        const txMid = (Math.random() - 0.5) * 90;
+        const txEnd = txMid + (Math.random() - 0.5) * 80;
+        const rot = (Math.random() - 0.5) * 45;
+
+        el.style.left = `${originX - 12}px`;
+        el.style.top = `${originY - 12}px`;
+        el.style.setProperty('--tx-mid', `${txMid}px`);
+        el.style.setProperty('--tx-end', `${txEnd}px`);
+        el.style.setProperty('--rot', `${rot}deg`);
+
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1200);
+      }
+    }
+
+    function showComboBadge(count) {
+      const badge = document.getElementById('comboBadge');
+      if (!badge) return;
+      if (count < 2) {
+        badge.className = 'opacity-0 scale-75 pointer-events-none absolute -top-4 right-4 sm:right-8 z-20 px-3 py-1 rounded-full bg-pastelYellow text-white font-display font-extrabold text-xs sm:text-sm shadow-sticker-sm rotate-12 transition-all duration-200';
+        return;
+      }
+
+      let label = `x${count} Yêu thích! ✨`;
+      let bgClass = 'bg-pastelYellow';
+      if (count >= 20) {
+        label = `x${count} SIÊU ĐỈNH!! 🌟`;
+        bgClass = 'bg-pastelPink-dark';
+      } else if (count >= 10) {
+        label = `x${count} BÙNG NỔ!! 🔥`;
+        bgClass = 'bg-pastelMint-dark';
+      }
+
+      badge.textContent = label;
+      badge.className = `opacity-100 scale-105 pointer-events-none absolute -top-4 right-4 sm:right-8 z-20 px-3 py-1 rounded-full ${bgClass} text-white font-display font-extrabold text-xs sm:text-sm shadow-sticker-sm rotate-12 transition-all duration-150`;
+    }
+
+    function animateHeartButton(event) {
+      const btn = document.getElementById('bigHeartBtn');
+      const wrapper = document.getElementById('heartBtnWrapper');
+      if (!btn || !wrapper) return;
+
+      btn.classList.remove('bouncing');
+      void btn.offsetWidth;
+      btn.classList.add('bouncing');
+      setTimeout(() => btn.classList.remove('bouncing'), 150);
+
+      const ring = document.createElement('div');
+      ring.className = 'heart-ripple-ring border-4 border-pastelPink/70';
+      wrapper.appendChild(ring);
+      setTimeout(() => ring.remove(), 760);
+
+      const rect = btn.getBoundingClientRect();
+      const x = (event && event.clientX) ? event.clientX : rect.left + rect.width / 2;
+      const y = (event && event.clientY) ? event.clientY : rect.top + rect.height / 2;
+      spawnParticles(x, y, 6);
+    }
+
+    function handleHeartClick(event) {
+      if (!appState.isVotingOpen) return;
+
+      // Cộng tim mượt mà cho nhóm hiện tại (có chống spam tự động siêu nhanh < 45ms)
+      const now = Date.now();
+      const deltaTime = now - lastHeartTime;
+      lastHeartTime = now;
+
+      if (deltaTime < 45) {
+        rapidClickStreak++;
+        if (rapidClickStreak > 6) {
+          const toastEl = document.getElementById('guestFeedbackToast');
+          toastEl.innerHTML = `<span class="text-xs font-extrabold text-pastelYellow-dark">Chạm yêu thương thật nhịp nhàng nhé ✨</span>`;
+          return;
+        }
+      } else {
+        rapidClickStreak = 0;
+      }
+
+      const zone = appState.zones.find(z => z.id === currentZoneId);
+      if (!zone) return;
+
+      zone.hearts += 1;
+      personalHeartsGiven += 1;
+      sessionStorage.setItem(`personal_hearts_zone_${currentZoneId}`, String(personalHeartsGiven));
+
+      // Cập nhật Combo khi chạm liên tiếp trong vòng 1.2 giây
+      comboCount += 1;
+      if (comboResetTimer) clearTimeout(comboResetTimer);
+      comboResetTimer = setTimeout(() => {
+        comboCount = 0;
+        const badge = document.getElementById('comboBadge');
+        if (badge) badge.className = 'opacity-0 scale-75 pointer-events-none absolute -top-4 right-4 sm:right-8 z-20 px-3 py-1 rounded-full bg-pastelYellow text-white font-display font-extrabold text-xs sm:text-sm shadow-sticker-sm rotate-12 transition-all duration-200';
+      }, 1200);
+
+      showComboBadge(comboCount);
+      animateHeartButton(event);
+      saveAndBroadcast({ type: 'HEART_ADDED', zoneId: currentZoneId });
+      queueFirebaseHeartIncrement(currentZoneId, 1);
+      renderGuestView();
+    }
+
+    function verifyHostPin(event) {
+      event.preventDefault();
+      const input = document.getElementById('hostPinInput');
+      const errEl = document.getElementById('hostPinError');
+      if (input.value.trim() === hostPinCode) {
+        isHostUnlocked = true;
+        sessionStorage.setItem('host_pin_unlocked', '1');
+        errEl.classList.add('hidden');
+        document.getElementById('hostPinOverlay').classList.add('hidden');
+      } else {
+        errEl.classList.remove('hidden');
+        input.value = '';
+        input.focus();
+      }
+    }
+
+    function applyQuickChip(phrase) {
+      if (!appState.isVotingOpen) return;
+      const input = document.getElementById('visitorCommentInput');
+      const currentVal = input.value.trim();
+      if (!currentVal) {
+        input.value = phrase + ' ';
+      } else if (currentVal.length + phrase.length + 1 <= 120) {
+        input.value = `${currentVal} ${phrase}`;
+      }
+      updateCharCounter();
+      input.focus();
+    }
+
+    function updateCharCounter() {
+      const input = document.getElementById('visitorCommentInput');
+      const counter = document.getElementById('charCounter');
+      if (input && counter) {
+        counter.textContent = `${input.value.length}/120`;
+      }
+    }
+
+    function handleCommentSubmit(event) {
+      event.preventDefault();
+      if (!appState.isVotingOpen) return;
+
+      const nameInput = document.getElementById('visitorNameInput');
+      const commentInput = document.getElementById('visitorCommentInput');
+      const rawText = commentInput.value.trim();
+
+      if (!rawText) return;
+
+      const authorName = nameInput.value.trim() || 'Khách tham quan';
+      sessionStorage.setItem('visitor_saved_name', nameInput.value.trim());
+
+      const newComment = {
+        id: 'c_' + Date.now() + '_' + Math.random().toString(36).substr(2, 5),
+        zoneId: currentZoneId,
+        author: authorName,
+        text: rawText,
+        time: Date.now()
+      };
+
+      seenCommentIds.add(newComment.id);
+      appState.comments.unshift(newComment);
+      if (appState.comments.length > 80) {
+        appState.comments = appState.comments.slice(0, 80);
+      }
+
+      commentInput.value = '';
+      updateCharCounter();
+      saveAndBroadcast({ type: 'COMMENT_ADDED', zoneId: currentZoneId });
+
+      // Hiệu ứng sticker/tên lửa bay vút lên kèm thông báo xác nhận
+      const sendBtn = document.getElementById('submitCommentBtn');
+      if (sendBtn) {
+        const rect = sendBtn.getBoundingClientRect();
+        const rocket = document.createElement('div');
+        rocket.className = 'fixed z-50 text-2xl pointer-events-none fly-send-burst';
+        rocket.textContent = '💌🚀';
+        rocket.style.left = `${rect.left + rect.width / 2}px`;
+        rocket.style.top = `${rect.top}px`;
+        document.body.appendChild(rocket);
+        setTimeout(() => rocket.remove(), 900);
+      }
+
+      const toastEl = document.getElementById('guestFeedbackToast');
+      toastEl.innerHTML = `<span class="text-xs font-extrabold text-pastelBlue-dark">Lời nhắn của bạn đang bay trên màn hình chính! ✨</span>`;
+      spawnParticles(window.innerWidth / 2, window.innerHeight * 0.65, 7);
+    }
+
+    function renderGuestView() {
+      const activeZone = appState.zones.find(z => z.id === currentZoneId) || appState.zones[0];
+      const palette = PASTEL_PALETTES[activeZone.color] || PASTEL_PALETTES.pink;
+      const isOpen = appState.isVotingOpen;
+
+      // Cập nhật tiêu đề nhỏ trên header & footer khóa nhóm
+      const miniTitle = document.getElementById('guestExhibitionMiniTitle');
+      if (miniTitle) miniTitle.textContent = appState.title;
+
+      const footerLock = document.getElementById('guestFooterZoneLock');
+      if (footerLock) footerLock.textContent = `Thẻ bình chọn cố định: ${activeZone.name}`;
+
+      // Tô màu pastel động theo Nhóm cho thẻ Polaroid & Nút thả tim
+      const ticketInner = document.getElementById('guestTicketInner');
+      if (ticketInner) {
+        ticketInner.style.background = `linear-gradient(180deg, #FFFFFF 55%, ${palette.bgLight} 100%)`;
+      }
+
+      const badge = document.getElementById('guestZoneBadge');
+      badge.style.backgroundColor = palette.bgLight;
+      badge.style.color = palette.dark;
+      badge.innerHTML = `<span>🎞️ NHÓM 0${activeZone.id}</span>`;
+
+      document.getElementById('guestCardTape').style.backgroundColor = palette.tape;
+      document.getElementById('guestZoneName').textContent = activeZone.name;
+      document.getElementById('guestZoneDesc').textContent = activeZone.desc;
+      document.getElementById('guestHeartCount').textContent = activeZone.hearts.toLocaleString('vi-VN');
+      document.getElementById('personalHeartCount').textContent = personalHeartsGiven.toLocaleString('vi-VN');
+
+      // Cập nhật trạng thái Mở / Đóng Vote trên giao diện khách (Frosted-glass Lock Overlay)
+      const closedOverlay = document.getElementById('guestClosedOverlay');
+      const statusPill = document.getElementById('guestStatusPill');
+      const bigHeartBtn = document.getElementById('bigHeartBtn');
+      const nameInput = document.getElementById('visitorNameInput');
+      const commentInput = document.getElementById('visitorCommentInput');
+      const submitBtn = document.getElementById('submitCommentBtn');
+      const emojiBtns = document.querySelectorAll('.emoji-quick-btn');
+
+      // Đồng bộ màu nút thả tim hài hòa với màu nhóm nhưng vẫn giữ sắc ấm nổi bật
+      if (bigHeartBtn) {
+        bigHeartBtn.style.background = `linear-gradient(180deg, ${palette.main} 0%, ${palette.dark} 100%)`;
+        bigHeartBtn.style.boxShadow = `0 10px 0px rgba(74, 64, 79, 0.16), 0 18px 28px ${palette.tape}`;
+      }
+
+      if (isOpen) {
+        closedOverlay.classList.add('hidden');
+        statusPill.className = 'inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border-2 border-pastelMint-light shadow-sticker-sm text-xs font-extrabold text-pastelMint-dark transition-all';
+        statusPill.innerHTML = `
+          <span class="relative flex h-2.5 w-2.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pastelMint opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-pastelMint-dark"></span>
+          </span>
+          <span>ĐANG MỞ BÌNH CHỌN</span>
+        `;
+
+        bigHeartBtn.disabled = false;
+        nameInput.disabled = false;
+        commentInput.disabled = false;
+        submitBtn.disabled = false;
+        emojiBtns.forEach(b => b.disabled = false);
+      } else {
+        closedOverlay.classList.remove('hidden');
+        statusPill.className = 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gray-200/90 text-inkLight text-xs font-extrabold transition-all';
+        statusPill.innerHTML = `<span>🔒 ĐÃ ĐÓNG BÌNH CHỌN</span>`;
+
+        bigHeartBtn.disabled = true;
+        nameInput.disabled = true;
+        commentInput.disabled = true;
+        submitBtn.disabled = true;
+        emojiBtns.forEach(b => b.disabled = true);
+      }
+      lucide.createIcons();
+    }
+
+    // ---------------------------------------------------------------------
+    // 5. HIỆU ỨNG COMMENT STICKER BAY LƯỚT NGANG MÀN HÌNH MÁY CHỦ (DANMAKU)
+    // ---------------------------------------------------------------------
+    function launchDanmakuComment(comment) {
+      if (currentMode !== 'host') return;
+      const layer = document.getElementById('danmakuLayer');
+      if (!layer) return;
+
+      const zone = appState.zones.find(z => z.id === comment.zoneId) || appState.zones[0];
+      const pal = PASTEL_PALETTES[zone.color] || PASTEL_PALETTES.pink;
+
+      const sticker = document.createElement('div');
+      sticker.className = 'danmaku-sticker flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white/95 backdrop-blur-md border-[3px] shadow-sticker';
+      sticker.style.borderColor = pal.main;
+
+      // Chia làn độ cao từ 14% đến 78% chiều cao màn hình để tránh đè lên nhau
+      const lanes = [14, 24, 34, 44, 54, 64, 74];
+      const topPercent = lanes[danmakuLaneIndex % lanes.length];
+      danmakuLaneIndex++;
+
+      const duration = 10 + Math.random() * 3.5; // 10s - 13.5s
+      const startRot = (Math.random() - 0.5) * 4;
+      const midRot = -startRot;
+
+      sticker.style.top = `${topPercent}%`;
+      sticker.style.setProperty('--fly-duration', `${duration}s`);
+      sticker.style.setProperty('--start-rot', `${startRot}deg`);
+      sticker.style.setProperty('--mid-rot', `${midRot}deg`);
+      sticker.style.setProperty('--end-rot', `${startRot}deg`);
+
+      sticker.innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold text-white shrink-0" style="background:${pal.dark}">
+          Nhóm ${zone.id}
+        </span>
+        <span class="font-display font-bold text-sm text-ink shrink-0">
+          ${escapeHtml(comment.author)}:
+        </span>
+        <span class="font-sans font-bold text-sm sm:text-base text-ink">
+          ${escapeHtml(comment.text)}
+        </span>
+        <span class="text-base">✨</span>
+      `;
+
+      layer.appendChild(sticker);
+      setTimeout(() => {
+        sticker.remove();
+      }, duration * 1000 + 200);
+    }
+
+    // ---------------------------------------------------------------------
+    // 6. LOGIC GIAO DIỆN MÁY CHỦ (MỞ/ĐÓNG VOTE, BIỂU ĐỒ 35MM, SHARE LINK)
+    // ---------------------------------------------------------------------
+    function toggleVotingOpen() {
+      appState.isVotingOpen = !appState.isVotingOpen;
+      saveAndBroadcast({ type: 'VOTE_STATUS_CHANGED', isVotingOpen: appState.isVotingOpen });
+      renderHostView();
+    }
+
+    function renderHostView() {
+      const titleEl = document.getElementById('hostExhibitionTitle');
+      if (document.activeElement !== titleEl) {
+        titleEl.textContent = appState.title;
+      }
+
+      // Cập nhật nút Mở / Đóng Vote
+      const voteBtn = document.getElementById('toggleVoteStatusBtn');
+      const voteIcon = document.getElementById('voteStatusIcon');
+      const voteLabel = document.getElementById('voteStatusLabel');
+      const footerHint = document.getElementById('footerVotingHint');
+
+      if (appState.isVotingOpen) {
+        voteBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-pastelMint text-white hover:bg-pastelMint-dark font-display font-bold text-xs sm:text-sm transition-all shadow-sticker-sm cursor-pointer';
+        voteIcon.setAttribute('data-lucide', 'unlock');
+        voteLabel.textContent = 'ĐANG MỞ VOTE (Bấm để đóng)';
+        footerHint.className = 'text-pastelMint-dark';
+        footerHint.textContent = '● Cổng bình chọn đang MỞ — 4 máy khách có thể thả tim & bình luận';
+      } else {
+        voteBtn.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-red-500 text-white hover:bg-red-600 font-display font-bold text-xs sm:text-sm transition-all shadow-sticker-sm cursor-pointer';
+        voteIcon.setAttribute('data-lucide', 'lock');
+        voteLabel.textContent = 'ĐÃ ĐÓNG VOTE (Bấm để mở)';
+        footerHint.className = 'text-red-500';
+        footerHint.textContent = '🔒 Cổng bình chọn đang ĐÓNG — Đã khóa thao tác trên 4 máy khách';
+      }
+
+      const totalHearts = appState.zones.reduce((sum, z) => sum + z.hearts, 0);
+      const maxHearts = Math.max(...appState.zones.map(z => z.hearts), 1);
+
+      document.getElementById('hostTotalHearts').textContent = totalHearts.toLocaleString('vi-VN');
+      document.getElementById('hostTotalComments').textContent = appState.comments.length.toLocaleString('vi-VN');
+      document.getElementById('drawerCommentBadge').textContent = appState.comments.length;
+
+      // Tính thứ hạng 4 nhóm
+      const sortedZones = [...appState.zones].sort((a, b) => b.hearts - a.hearts);
+      const rankMap = {};
+      sortedZones.forEach((z, idx) => {
+        rankMap[z.id] = z.hearts > 0 ? idx + 1 : 4;
+      });
+
+      // Render 4 Khung Cuộn Phim 35mm
+      const filmGrid = document.getElementById('filmFramesGrid');
+      filmGrid.innerHTML = appState.zones.map(zone => {
+        const pal = PASTEL_PALETTES[zone.color] || PASTEL_PALETTES.pink;
+        const rank = rankMap[zone.id];
+        const percentageOfTotal = totalHearts > 0 ? Math.round((zone.hearts / totalHearts) * 100) : 0;
+        const barHeightPercent = totalHearts > 0 ? Math.max(12, Math.round((zone.hearts / maxHearts) * 100)) : 12;
+        const zoneCommentCount = appState.comments.filter(c => c.zoneId === zone.id).length;
+
+        let rankBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gray-100 text-inkLight">#${rank}</span>`;
+        if (rank === 1 && zone.hearts > 0) {
+          rankBadgeHtml = `<span class="px-3 py-0.5 rounded-full text-xs font-extrabold bg-pastelYellow-light text-pastelYellow-dark flex items-center gap-1 shadow-xs">👑 Dẫn đầu</span>`;
+        } else if (rank === 2 && zone.hearts > 0) {
+          rankBadgeHtml = `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pastelPink-light text-pastelPink-dark">✨ Hạng 2</span>`;
+        }
+
+        return `
+          <div id="hostZoneFrame_${zone.id}" class="relative bg-cream rounded-2xl p-5 flex flex-col justify-between border-2 border-white shadow-md transition-transform duration-300">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-lg" style="background:${pal.bgLight}; color:${pal.dark}">
+                  NHÓM 0${zone.id}
+                </span>
+                ${rankBadgeHtml}
+              </div>
+
+              <h3 class="font-display text-lg sm:text-xl font-bold text-ink leading-snug line-clamp-1" title="${zone.name}">
+                ${zone.name}
+              </h3>
+              <p class="text-xs text-inkLight line-clamp-1 mt-0.5">${zone.desc}</p>
+            </div>
+
+            <!-- Biểu đồ cột tăng trưởng trực quan cỡ lớn -->
+            <div class="my-4 bg-white rounded-2xl p-3.5 border border-gray-100 flex items-end justify-between gap-3 h-48 sm:h-56 relative overflow-hidden">
+              <div class="w-20 sm:w-24 h-full bg-gray-100/80 rounded-xl flex items-end p-1.5 relative overflow-hidden">
+                <div class="w-full rounded-lg bg-gradient-to-t ${pal.barGradient} transition-all duration-500 ease-out relative"
+                  style="height: ${barHeightPercent}%">
+                  <div class="absolute top-1.5 left-1/2 -translate-x-1/2 w-8 h-1 bg-white/45 rounded-full"></div>
+                </div>
+              </div>
+
+              <div class="flex-1 flex flex-col justify-between h-full py-1 text-right">
+                <div>
+                  <span class="text-xs font-bold text-inkLight block">Tỷ lệ tim</span>
+                  <span class="font-display text-2xl sm:text-3xl font-bold" style="color:${pal.dark}">${percentageOfTotal}%</span>
+                </div>
+
+                <div>
+                  <span class="text-xs font-bold text-inkLight block">Tổng lượt tim</span>
+                  <div class="inline-flex items-center justify-end gap-1.5">
+                    <span class="text-xl">💖</span>
+                    <span class="font-display text-3xl sm:text-4xl font-bold text-ink tabular-nums">${zone.hearts.toLocaleString('vi-VN')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-dashed border-gray-200 text-xs font-bold text-inkLight">
+              <span class="flex items-center gap-1">
+                <i data-lucide="message-square-heart" class="w-4 h-4" style="color:${pal.dark}"></i>
+                ${zoneCommentCount} bình luận
+              </span>
+              <button onclick="copyGuestLink(${zone.id}, this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg hover:bg-white transition cursor-pointer" style="color:${pal.dark}">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copy link khách</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Bộ lọc & Danh sách trong Ngăn kéo Bình luận
+      const filterContainer = document.getElementById('commentFilterTabs');
+      const filters = [
+        { id: 'all', label: 'Tất cả' },
+        ...appState.zones.map(z => ({ id: z.id, label: `Nhóm ${z.id}` }))
+      ];
+
+      filterContainer.innerHTML = filters.map(f => {
+        const active = currentCommentFilter === f.id;
+        return `
+          <button onclick="setCommentFilter(${typeof f.id === 'string' ? `'${f.id}'` : f.id})"
+            class="px-3 py-1 rounded-full text-xs font-bold transition cursor-pointer ${active ? 'bg-ink text-white shadow-xs' : 'bg-white text-inkLight hover:bg-pastelPink-light/50'}">
+            ${f.label}
+          </button>
+        `;
+      }).join('');
+
+      renderCommentsDrawerList();
+      lucide.createIcons();
+    }
+
+    function renderCommentsDrawerList() {
+      const wall = document.getElementById('commentsWall');
+      const filtered = currentCommentFilter === 'all'
+        ? appState.comments
+        : appState.comments.filter(c => c.zoneId === currentCommentFilter);
+
+      if (filtered.length === 0) {
+        wall.innerHTML = `
+          <div class="py-12 text-center text-inkLight">
+            <p class="font-display text-base font-bold">Chưa có bình luận nào ✨</p>
+            <p class="text-xs mt-1">Khi khách gửi lời nhắn, bình luận sẽ bay qua màn chiếu và lưu tại đây.</p>
+          </div>
+        `;
+        return;
+      }
+
+      wall.innerHTML = filtered.map(comment => {
+        const zone = appState.zones.find(z => z.id === comment.zoneId) || appState.zones[0];
+        const pal = PASTEL_PALETTES[zone.color] || PASTEL_PALETTES.pink;
+        const timeStr = formatRelativeTime(comment.time);
+
+        return `
+          <div class="relative bg-white rounded-2xl p-3.5 border-2 border-gray-100 shadow-xs">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0" style="background:${pal.bgLight}; color:${pal.dark}">
+                  Nhóm ${zone.id}
+                </span>
+                <span class="font-display font-bold text-xs text-ink truncate">${escapeHtml(comment.author)}</span>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="replayCommentDanmaku('${comment.id}')" title="Chiếu bay lại lên màn hình"
+                  class="w-7 h-7 rounded-full bg-pastelBlue-light/50 hover:bg-pastelBlue text-pastelBlue-dark hover:text-white flex items-center justify-center transition cursor-pointer">
+                  <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteComment('${comment.id}')" title="Xóa bình luận"
+                  class="w-7 h-7 rounded-full bg-gray-100 hover:bg-red-100 text-gray-500 hover:text-red-500 flex items-center justify-center transition cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+
+            <p class="text-xs sm:text-sm font-semibold text-ink/90 leading-relaxed break-words">
+              ${escapeHtml(comment.text)}
+            </p>
+
+            <div class="mt-1.5 text-[10px] font-bold text-inkLight/70 text-right">
+              ${timeStr}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function replayCommentDanmaku(commentId) {
+      const comment = appState.comments.find(c => c.id === commentId);
+      if (comment) {
+        launchDanmakuComment(comment);
+      }
+    }
+
+    function toggleCommentDrawer(forceState) {
+      const drawer = document.getElementById('commentDrawer');
+      const backdrop = document.getElementById('commentDrawerBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+      const shouldOpen = typeof forceState === 'boolean' ? forceState : isClosed;
+
+      if (shouldOpen) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function spawnHostZoneHeartEffect(zoneId) {
+      const frameEl = document.getElementById(`hostZoneFrame_${zoneId}`);
+      if (!frameEl) return;
+      const rect = frameEl.getBoundingClientRect();
+      const x = rect.left + rect.width * (0.3 + Math.random() * 0.4);
+      const y = rect.top + rect.height * 0.5;
+      spawnParticles(x, y, 4);
+    }
+
+    function setCommentFilter(filterValue) {
+      currentCommentFilter = filterValue;
+      renderHostView();
+    }
+
+    function deleteComment(commentId) {
+      appState.comments = appState.comments.filter(c => c.id !== commentId);
+      saveAndBroadcast({ type: 'COMMENT_DELETED' });
+      renderHostView();
+    }
+
+    function updateExhibitionTitle(newTitle) {
+      const trimmed = newTitle.trim();
+      if (trimmed) {
+        appState.title = trimmed;
+        saveAndBroadcast({ type: 'TITLE_UPDATED' });
+      } else {
+        document.getElementById('hostExhibitionTitle').textContent = appState.title;
+      }
+    }
+
+    // ---------------------------------------------------------------------
+    // 7. CHIA SẺ LINK & MÃ QR CHO 4 MÁY KHÁCH
+    // ---------------------------------------------------------------------
+    function isNonHttpEnvironment() {
+      const protocol = window.location.protocol;
+      return protocol === 'blob:' || protocol === 'file:' || !window.location.origin || window.location.origin === 'null';
+    }
+
+    function getResolvedBaseUrl() {
+      const manualDomain = (customShareDomain || '').trim().replace(/\/+$/, '');
+      if (manualDomain) {
+        if (!/^https?:\/\//i.test(manualDomain)) {
+          return `https://${manualDomain}`;
+        }
+        return manualDomain;
+      }
+
+      if (!isNonHttpEnvironment()) {
+        return `${window.location.origin}${window.location.pathname}`;
+      }
+
+      // Khi đang ở blob: hoặc file:// và chưa nhập domain thật, trả về mẫu chuẩn để hiển thị & tạo QR tham chiếu
+      return 'https://ten-trien-lam-cua-ban.vercel.app';
+    }
+
+    function getGuestUrl(zoneId) {
+      const baseUrl = getResolvedBaseUrl().split('?')[0];
+      let url = `${baseUrl}?mode=guest&zone=${zoneId}`;
+      if (firebaseDbUrl) {
+        url += `&fb=${encodeFirebaseParam(firebaseDbUrl)}`;
+      }
+      return url;
+    }
+
+    function handleCustomDomainInput(value) {
+      customShareDomain = value.trim();
+      if (customShareDomain) {
+        localStorage.setItem(CUSTOM_DOMAIN_KEY, customShareDomain);
+      } else {
+        localStorage.removeItem(CUSTOM_DOMAIN_KEY);
+      }
+      renderShareCardsAndQr();
+    }
+
+    function clearCustomShareDomain() {
+      customShareDomain = '';
+      localStorage.removeItem(CUSTOM_DOMAIN_KEY);
+      const input = document.getElementById('customShareDomainInput');
+      if (input) input.value = '';
+      renderShareCardsAndQr();
+    }
+
+    function openGuestPreviewModal(zoneId) {
+      const zone = appState.zones.find(z => z.id === zoneId) || appState.zones[0];
+      const modal = document.getElementById('guestPreviewModal');
+      const titleEl = document.getElementById('guestPreviewTitle');
+      const iframe = document.getElementById('guestPreviewIframe');
+
+      titleEl.textContent = `${zone.name} (Chế độ Khách)`;
+      modal.classList.remove('hidden');
+
+      // Nạp trực tiếp srcdoc với tham số zone tương ứng để chạy mượt ngay cả trên blob: mà không bị ERR_FILE_NOT_FOUND
+      const currentHtml = document.documentElement.outerHTML;
+      const bootScript = `<script>(function(){history.replaceState(null,'','?mode=guest&zone=${zone.id}');})();<\/script>`;
+      iframe.srcdoc = currentHtml.replace('<head>', `<head>${bootScript}`);
+      lucide.createIcons();
+    }
+
+    function closeGuestPreviewModal() {
+      const modal = document.getElementById('guestPreviewModal');
+      const iframe = document.getElementById('guestPreviewIframe');
+      modal.classList.add('hidden');
+      if (iframe) iframe.srcdoc = '';
+    }
+
+    function downloadStandaloneHtml() {
+      let htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      if (firebaseDbUrl) {
+        const escapedFb = cleanFirebaseUrl(firebaseDbUrl).replace(/'/g, "\\'");
+        const injectScript = `<script>localStorage.setItem('${FIREBASE_URL_KEY}','${escapedFb}');<\/script>`;
+        htmlContent = htmlContent.replace('</body>', `${injectScript}\n</body>`);
+      }
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+    }
+
+    function updateShareEnvironmentBanner() {
+      const warningTitle = document.getElementById('shareEnvWarningTitle');
+      const warningDesc = document.getElementById('shareEnvWarningDesc');
+      const domainInput = document.getElementById('customShareDomainInput');
+      if (domainInput && domainInput.value !== customShareDomain) {
+        domainInput.value = customShareDomain;
+      }
+
+      if (isNonHttpEnvironment() && !customShareDomain) {
+        warningTitle.textContent = '⚠️ Bạn đang mở từ môi trường xem trước tạm thời (blob: / file://)';
+        warningDesc.innerHTML = 'Link trực tiếp từ khung xem trước tạm thời sẽ gây lỗi <code class="px-1 py-0.5 rounded bg-white/90 font-bold">ERR_FILE_NOT_FOUND</code> khi mở tab mới hoặc quét QR trên điện thoại. Hãy bấm <strong>Xem thử ngay</strong> để test tại chỗ, nhập <strong>Domain triển khai thật</strong> ở ô bên dưới, hoặc bấm <strong>Tải về index.html</strong> để đưa lên host.';
+      } else if (customShareDomain) {
+        warningTitle.textContent = `✅ Đang tạo link & mã QR theo domain: ${getResolvedBaseUrl()}`;
+        warningDesc.textContent = 'Các đường link và mã QR bên dưới đã sẵn sàng chia sẻ cho 4 máy khách sau khi bạn deploy tệp index.html lên domain này.';
+      } else {
+        warningTitle.textContent = `✅ Đang tự động tạo link chuẩn từ địa chỉ hiện tại: ${getResolvedBaseUrl()}`;
+        warningDesc.textContent = firebaseDbUrl
+          ? 'Link khách đã tự động đính kèm mã đồng bộ Firebase Realtime Database để khách quét mã là kết nối ngay.'
+          : 'Mẹo: Nếu chia sẻ qua nhiều thiết bị khác nhau, hãy cấu hình Firebase Realtime Database trong mục Tùy chỉnh & Kết nối để đồng bộ qua Internet.';
+      }
+    }
+
+    function renderShareCardsAndQr() {
+      const shareGrid = document.getElementById('shareGrid');
+      updateShareEnvironmentBanner();
+
+      shareGrid.innerHTML = appState.zones.map(z => {
+        const pal = PASTEL_PALETTES[z.color] || PASTEL_PALETTES.pink;
+        const guestUrl = getGuestUrl(z.id);
+        return `
+          <div class="bg-cream rounded-2xl p-4 border-2 border-dashed text-center flex flex-col items-center justify-between gap-2.5" style="border-color:${pal.main}">
+            <div>
+              <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full inline-block mb-1" style="background:${pal.bgLight}; color:${pal.dark}">
+                Máy Khách #0${z.id}
+              </span>
+              <h4 class="font-display font-bold text-sm text-ink line-clamp-1">${z.name}</h4>
+            </div>
+
+            <div id="qrcode_zone_${z.id}" class="bg-white p-2.5 rounded-xl shadow-xs flex items-center justify-center min-h-[140px]"></div>
+
+            <div class="w-full space-y-1.5">
+              <input type="text" readonly value="${escapeHtml(guestUrl)}" onclick="this.select()"
+                class="w-full px-2.5 py-1.5 text-[11px] font-semibold bg-white border border-gray-200 rounded-xl text-inkLight focus:outline-none" />
+              
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="copyGuestLink(${z.id}, this)"
+                  class="flex-1 py-1.5 px-2 rounded-xl text-white font-display font-bold text-xs shadow-xs transition active:scale-95 cursor-pointer"
+                  style="background:${pal.dark}">
+                  Sao chép Link
+                </button>
+                <button type="button" onclick="openGuestPreviewModal(${z.id})" title="Xem thử giao diện khách ngay"
+                  class="py-1.5 px-2.5 rounded-xl bg-white border border-gray-200 hover:bg-gray-50 text-ink font-bold text-xs cursor-pointer">
+                  Xem thử 📱
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      appState.zones.forEach(z => {
+        const guestUrl = getGuestUrl(z.id);
+        const el = document.getElementById(`qrcode_zone_${z.id}`);
+        if (el && typeof QRCode !== 'undefined') {
+          el.innerHTML = '';
+          new QRCode(el, {
+            text: guestUrl,
+            width: 120,
+            height: 120,
+            colorDark: '#4A404F',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      });
+    }
+
+    function openShareModal() {
+      renderShareCardsAndQr();
+      document.getElementById('shareModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function copyGuestLink(zoneId, btnElement) {
+      const url = getGuestUrl(zoneId);
+      const tempInput = document.createElement('input');
+      tempInput.value = url;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      if (btnElement) {
+        const originalHtml = btnElement.innerHTML;
+        btnElement.innerHTML = `<span class="font-extrabold">✓ Đã copy!</span>`;
+        setTimeout(() => {
+          btnElement.innerHTML = originalHtml;
+          lucide.createIcons();
+        }, 1600);
+      }
+    }
+
+    function toggleSimulation() {
+      const btn = document.getElementById('simToggleBtn');
+      const btnText = document.getElementById('simBtnText');
+
+      if (simulationInterval) {
+        clearInterval(simulationInterval);
+        simulationInterval = null;
+        btn.classList.remove('bg-pastelYellow', 'text-white');
+        btn.classList.add('bg-pastelYellow-light', 'text-ink');
+        btnText.textContent = 'Test Bay Tim/Chữ';
+      } else {
+        btn.classList.remove('bg-pastelYellow-light', 'text-ink');
+        btn.classList.add('bg-pastelYellow', 'text-white');
+        btnText.textContent = 'Đang chạy Test...';
+
+        const sampleNames = ['Thảo Vy 11A5', 'Quốc Bảo 11A5', 'Lan Chi 11A5', 'Khánh Linh 11A5', 'Tuấn Kiệt 11A5', 'Hà My 11A5', 'Khách tham quan'];
+        const sampleTexts = [
+          'Dự án du lịch xanh của lớp 11A5 năm nay ý nghĩa và sáng tạo quá! 🌱',
+          'Thông điệp 3 Không - 3 Nên rất dễ nhớ và thiết thực khi đi trải nghiệm 🌍',
+          'Bình chọn nhiệt tình cho sản phẩm truyền thông xanh của nhóm nhé ✨',
+          'Chung tay hành động vì môi trường du lịch xanh - sạch - đẹp 💚',
+          'Phần trình bày trực quan, mang đậm tinh thần tuổi trẻ lớp 11A5 🎒'
+        ];
+
+        simulationInterval = setInterval(() => {
+          if (!appState.isVotingOpen) return;
+
+          const randomZone = appState.zones[Math.floor(Math.random() * appState.zones.length)];
+          randomZone.hearts += Math.floor(Math.random() * 3) + 1;
+          spawnHostZoneHeartEffect(randomZone.id);
+
+          if (Math.random() < 0.45) {
+            const simComment = {
+              id: 'sim_' + Date.now() + '_' + Math.random().toString(36).substr(2, 4),
+              zoneId: randomZone.id,
+              author: sampleNames[Math.floor(Math.random() * sampleNames.length)],
+              text: sampleTexts[Math.floor(Math.random() * sampleTexts.length)],
+              time: Date.now()
+            };
+            seenCommentIds.add(simComment.id);
+            appState.comments.unshift(simComment);
+            if (appState.comments.length > 80) appState.comments.pop();
+            launchDanmakuComment(simComment);
+          }
+
+          saveAndBroadcast({ type: 'HEART_ADDED', zoneId: randomZone.id });
+          renderHostView();
+        }, 1600);
+      }
+    }
+
+    function openSettingsModal() {
+      const listEl = document.getElementById('zoneSettingsList');
+      listEl.innerHTML = appState.zones.map(z => `
+        <div class="p-3 rounded-2xl bg-cream border border-gray-200/80 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
+          <div class="sm:col-span-4">
+            <label class="text-[11px] font-bold text-inkLight block mb-0.5">Tên Nhóm ${z.id}</label>
+            <input type="text" id="settingZoneName_${z.id}" value="${escapeHtml(z.name)}" maxlength="36"
+              class="w-full px-3 py-1.5 text-xs sm:text-sm font-bold bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-pastelPink" />
+          </div>
+          <div class="sm:col-span-5">
+            <label class="text-[11px] font-bold text-inkLight block mb-0.5">Mô tả ngắn</label>
+            <input type="text" id="settingZoneDesc_${z.id}" value="${escapeHtml(z.desc)}" maxlength="80"
+              class="w-full px-3 py-1.5 text-xs font-semibold bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-pastelPink" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="text-[11px] font-bold text-inkLight block mb-0.5">Màu pastel</label>
+            <select id="settingZoneColor_${z.id}"
+              class="w-full px-2.5 py-1.5 text-xs font-bold bg-white border border-gray-200 rounded-xl focus:outline-none focus:border-pastelPink">
+              ${Object.entries(PASTEL_PALETTES).map(([key, val]) => `
+                <option value="${key}" ${z.color === key ? 'selected' : ''}>${val.label}</option>
+              `).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('firebaseUrlInput').value = firebaseDbUrl;
+      document.getElementById('hostPinSettingInput').value = hostPinCode;
+      const testResult = document.getElementById('firebaseTestResult');
+      if (testResult) testResult.classList.add('hidden');
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function saveSettings() {
+      appState.zones.forEach(z => {
+        const nameVal = document.getElementById(`settingZoneName_${z.id}`).value.trim();
+        const descVal = document.getElementById(`settingZoneDesc_${z.id}`).value.trim();
+        const colorVal = document.getElementById(`settingZoneColor_${z.id}`).value;
+
+        if (nameVal) z.name = nameVal;
+        if (descVal) z.desc = descVal;
+        if (PASTEL_PALETTES[colorVal]) z.color = colorVal;
+      });
+      const newFbUrl = cleanFirebaseUrl(document.getElementById('firebaseUrlInput').value);
+      firebaseDbUrl = newFbUrl;
+      if (firebaseDbUrl) {
+        localStorage.setItem(FIREBASE_URL_KEY, firebaseDbUrl);
+        syncToFirebase();
+      } else {
+        localStorage.removeItem(FIREBASE_URL_KEY);
+      }
+
+      const newPin = document.getElementById('hostPinSettingInput').value.trim();
+      hostPinCode = newPin;
+      if (hostPinCode) {
+        localStorage.setItem(HOST_PIN_KEY, hostPinCode);
+        isHostUnlocked = true;
+        sessionStorage.setItem('host_pin_unlocked', '1');
+      } else {
+        localStorage.removeItem(HOST_PIN_KEY);
+      }
+
+      saveAndBroadcast({ type: 'SETTINGS_UPDATED' });
+      setupFirebasePolling();
+      renderAll();
+      closeModal('settingsModal');
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function confirmResetData() {
+      appState.zones.forEach(z => { z.hearts = 0; });
+      appState.comments = [];
+      seenCommentIds.clear();
+      saveAndBroadcast({ type: 'RESET_ALL' });
+      renderAll();
+      closeModal('resetModal');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      const icon = document.getElementById('fullscreenIcon');
+      const label = document.getElementById('fullscreenLabel');
+      const extraBtns = document.querySelectorAll('.host-toolbar-extra');
+      if (!icon || !label) return;
+      if (document.fullscreenElement) {
+        icon.setAttribute('data-lucide', 'minimize');
+        label.textContent = 'Thoát chiếu';
+        extraBtns.forEach(btn => btn.classList.add('hidden'));
+      } else {
+        icon.setAttribute('data-lucide', 'maximize');
+        label.textContent = 'Toàn màn hình';
+        extraBtns.forEach(btn => btn.classList.remove('hidden'));
+      }
+      lucide.createIcons();
+    });
+
+    // ---------------------------------------------------------------------
+    // 8. HÀM TIỆN ÍCH & KHỞI CHẠY ỨNG DỤNG
+    // ---------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatRelativeTime(timestamp) {
+      const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+      if (diffSec < 60) return 'Vừa xong';
+      const diffMin = Math.floor(diffSec / 60);
+      if (diffMin < 60) return `${diffMin} phút trước`;
+      const diffHour = Math.floor(diffMin / 60);
+      if (diffHour < 24) return `${diffHour} giờ trước`;
+      return 'Hôm nay';
+    }
+
+    function renderAll() {
+      if (currentMode === 'guest') {
+        renderGuestView();
+      } else {
+        renderHostView();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      parseUrlParams();
+      if (sessionStorage.getItem('host_pin_unlocked') === '1') {
+        isHostUnlocked = true;
+      }
+      updateViewVisibility();
+
+      const savedVisitorName = sessionStorage.getItem('visitor_saved_name');
+      if (savedVisitorName) {
+        const nameInput = document.getElementById('visitorNameInput');
+        if (nameInput) nameInput.value = savedVisitorName;
+      }
+
+      const commentInput = document.getElementById('visitorCommentInput');
+      if (commentInput) {
+        commentInput.addEventListener('input', updateCharCounter);
+      }
+
+      setupFirebasePolling();
+      renderAll();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
